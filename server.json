@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.rocnubie/mla-citation-generator-mcp",
+  "title": "MLA Citation Generator MCP",
+  "description": "MLA Citation Generator creates accurate MLA-format citations from a DOI, ISBN, URL, or manual",
+  "version": "0.1.0",
+  "websiteUrl": "https://mlacitationgenerator.online",
+  "repository": {
+    "url": "https://github.com/rocnubie/mla-citation-generator-mcp",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/rocnubie/mla-citation-generator-mcp/main/assets/logo.svg",
+      "mimeType": "image/svg+xml"
+    }
+  ]
+}

@@ -2,6 +2,7 @@
 
 > MLA Citation Generator - Free Online MLA Format Tool
 
+[![MCP Badge](https://lobehub.com/badge/mcp/rocnubie-mla-citation-generator-mcp)](https://lobehub.com/mcp/rocnubie-mla-citation-generator-mcp)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 [![Read Only](https://img.shields.io/badge/server-read--only-2ea44f)](#tools)
 [![Stdio Transport](https://img.shields.io/badge/transport-stdio-6e6e6e)](https://modelcontextprotocol.io/specification)
@@ -56,19 +57,33 @@ _Input:_ no parameters. _Returns:_ text/markdown.
 - `site://mla-citation-generator/faq` — Short FAQ generated from public site metadata.
 - `site://mla-citation-generator/links` — Canonical URLs to share with users.
 
+## Prompts
+
+### `tell_me_about_mla_citation_generator`
+Summarize what the site is, who it's for, and how it works. — MLA Citation Generator
+
+### `walk_me_through_mla_citation_generator`
+Tour the official site with citations. — MLA Citation Generator
+
 ## Installation
 
-Clone the repository and point your MCP client at the local entry point.
+### Install via Smithery
 
 ```bash
-git clone https://github.com/<your-account>/mla-citation-generator-mcp.git
+npx -y @smithery/cli install mla-citation-generator-mcp --client claude
+```
+
+(Replace `claude` with `cursor`, `windsurf`, or `continue` for those clients.)
+
+### Install from source
+
+```bash
+git clone https://github.com/rocnubie/mla-citation-generator-mcp.git
 cd mla-citation-generator-mcp
 pnpm install
 ```
 
-### Claude Desktop
-
-Add to `claude_desktop_config.json` (Settings → Developer → Edit Config):
+Then add to your MCP client config (`claude_desktop_config.json` for Claude Desktop, `mcp.json` for Cursor / Windsurf / Continue):
 
 ```json
 {
@@ -82,10 +97,6 @@ Add to `claude_desktop_config.json` (Settings → Developer → Edit Config):
   }
 }
 ```
-
-### Cursor / Windsurf / Continue
-
-Use the same `mcpServers` block in your client's MCP configuration file.
 
 ### Debug with MCP Inspector
 
@@ -103,7 +114,6 @@ npx @modelcontextprotocol/inspector node src/index.mjs
 ```bash
 pnpm install
 pnpm start                 # run the server over stdio
-pnpm test                  # run the package tests
 ```
 
 ## License
