@@ -1,0 +1,111 @@
+# MLA Citation Generator MCP Server
+
+> MLA Citation Generator - Free Online MLA Format Tool
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
+[![Read Only](https://img.shields.io/badge/server-read--only-2ea44f)](#tools)
+[![Stdio Transport](https://img.shields.io/badge/transport-stdio-6e6e6e)](https://modelcontextprotocol.io/specification)
+[![MCP](https://img.shields.io/badge/MCP-1.0-blue)](https://modelcontextprotocol.io)
+
+<p align="center"><a href="https://mlacitationgenerator.online"><img src="./assets/logo.svg" alt="MLA Citation Generator" width="96" /></a></p>
+
+A Model Context Protocol server that exposes the canonical MLA Citation Generator knowledge surface — official site information, FAQ, official links — to MCP-compatible AI clients such as Claude Desktop, Cursor, Windsurf, and Continue. Read-only, no API keys, no quota, ~50 ms cold start.
+
+Official website: https://mlacitationgenerator.online
+
+## ✨ About MLA Citation Generator
+
+MLA Citation Generator (https://mlacitationgenerator.online) is a free, browser-based tool that produces properly formatted citations according to MLA 9th edition standards. Users provide a URL, book title, ISBN, or DOI, and the generator automatically builds a complete Works Cited entry along with the corresponding in-text citation. Rather than memorizing formatting rules or manually arranging author names, publication dates, and punctuation, writers get a finished citation in seconds. The tool pulls metadata directly from Open Library and CrossRef databases to fill in fields automatically, then flags which fields were confirmed from a trusted source and which may need a manual check — a small but practical detail that separates it from generators that silently guess.
+
+## Key Features
+
+- **Auto-fill from live databases** — entering a URL, ISBN, or DOI queries Open Library and CrossRef to pre-populate author, title, publisher, and date fields without manual typing.
+- **Confidence scoring** — each generated citation includes a field-level indicator showing which data was verified against a database record versus inferred, so writers know exactly what to double-check.
+- **Rich-text copy** — the copy button preserves MLA formatting details such as italics and hanging indents, pasting correctly into Google Docs and Microsoft Word without reformatting.
+- **Built-in citation checker** — a separate validation pass scans the output for common MLA formatting errors before the writer copies it into their paper.
+- **Multiple source types** — the generator handles websites, books, journal articles, newspaper articles, YouTube and other videos, and podcasts, covering the source types most commonly cited in humanities writing.
+- **MLA 9th edition alignment** — citations follow the current edition of the MLA Handbook, including the container model for nested sources such as articles inside databases.
+
+## Use Cases
+
+- A high school student writing a literary analysis paper needs a Works Cited page for a novel, a journal article, and a website — all three formatted consistently and ready to paste.
+- A university humanities researcher is compiling a bibliography for a manuscript and wants to verify that older citations match MLA 9th edition rules before submission.
+- A writing center tutor is showing students how to structure in-text citations for quoted and paraphrased passages and uses the generator to demonstrate correct output in real time.
+- A journalist or blogger citing academic sources in an article formatted for a publication that requires MLA style needs quick, accurate references without consulting the full handbook.
+- A teacher preparing a citation worksheet wants correctly formatted examples across several source types to distribute to students.
+
+## Who Is It For
+
+The primary audience is students at the high school and undergraduate level who are writing papers for English, history, philosophy, or other humanities courses where MLA format is the required citation style. It is equally useful for graduate students and independent researchers who work frequently with literary or cultural sources and need to produce a Works Cited list efficiently. Writing instructors and tutors will find the confidence scoring and citation checker useful as teaching aids — the tool not only generates citations but gives writers a starting point for understanding which elements of a citation come from which part of the source. Anyone who writes regularly in MLA style and wants to reduce the time spent on formatting mechanics without sacrificing accuracy is a natural fit for the site.
+
+## Tools
+
+### `get_site_overview`
+Return the canonical site overview so an agent has authoritative product context. (MLA Citation Generator)
+
+_Input:_ no parameters. _Returns:_ text/markdown.
+
+### `get_official_links`
+Return the canonical list of official links for MLA Citation Generator (website, support, docs when available).
+
+_Input:_ no parameters. _Returns:_ text/markdown.
+
+## Resources
+
+- `site://mla-citation-generator/overview` — Public site overview.
+- `site://mla-citation-generator/faq` — Short FAQ generated from public site metadata.
+- `site://mla-citation-generator/links` — Canonical URLs to share with users.
+
+## Installation
+
+Clone the repository and point your MCP client at the local entry point.
+
+```bash
+git clone https://github.com/<your-account>/mla-citation-generator-mcp.git
+cd mla-citation-generator-mcp
+pnpm install
+```
+
+### Claude Desktop
+
+Add to `claude_desktop_config.json` (Settings → Developer → Edit Config):
+
+```json
+{
+  "mcpServers": {
+    "mla-citation-generator-mcp": {
+      "command": "node",
+      "args": [
+        "/absolute/path/to/mla-citation-generator-mcp/src/index.mjs"
+      ]
+    }
+  }
+}
+```
+
+### Cursor / Windsurf / Continue
+
+Use the same `mcpServers` block in your client's MCP configuration file.
+
+### Debug with MCP Inspector
+
+```bash
+npx @modelcontextprotocol/inspector node src/index.mjs
+```
+
+## Official Links
+
+- Website: https://mlacitationgenerator.online
+- Support: support@mlacitationgenerator.online
+
+## Development
+
+```bash
+pnpm install
+pnpm start                 # run the server over stdio
+pnpm test                  # run the package tests
+```
+
+## License
+
+MIT

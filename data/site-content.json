@@ -1,0 +1,50 @@
+{
+  "site": {
+    "name": "MLA Citation Generator",
+    "tagline": "MLA Citation Generator creates accurate MLA-format citations from a DOI, ISBN, URL, or manual input. Free, fast, and ad-light.",
+    "websiteUrl": "https://mlacitationgenerator.online",
+    "supportEmail": "support@mlacitationgenerator.online"
+  },
+  "namespace": "mla-citation-generator",
+  "pages": [
+    {
+      "slug": "overview",
+      "title": "Overview",
+      "description": "Public site overview.",
+      "mimeType": "text/markdown",
+      "text": "# MLA Citation Generator - Free Online MLA Format Tool\n\nMLA Citation Generator creates accurate MLA-format citations from a DOI, ISBN, URL, or manual input. Free, fast, and ad-light.\n\n## Site basics\n- Site ID: mla-citation-generator\n- Website: https://mlacitationgenerator.online\n- Default locale: en\n- Locales: en\n\n## Public feature scope\n- Public site information\n\n## Official website\nhttps://mlacitationgenerator.online"
+    },
+    {
+      "slug": "faq",
+      "title": "FAQ",
+      "description": "Short FAQ generated from public site metadata.",
+      "mimeType": "text/markdown",
+      "text": "# FAQ\n\n## What is this site?\nMLA Citation Generator creates accurate MLA-format citations from a DOI, ISBN, URL, or manual input. Free, fast, and ad-light.\n\n## Where can I get help?\nsupport@mlacitationgenerator.online\n\n## Which site is this?\nmla-citation-generator (MLA Citation Generator)"
+    },
+    {
+      "slug": "links",
+      "title": "Official Links",
+      "description": "Canonical URLs to share with users.",
+      "mimeType": "text/markdown",
+      "text": "# Official Links\n\n- Website: https://mlacitationgenerator.online\n- Support: support@mlacitationgenerator.online"
+    }
+  ],
+  "tools": [
+    {
+      "name": "get_site_overview",
+      "description": "Return the canonical site overview so an agent has authoritative product context. (MLA Citation Generator)",
+      "result": {
+        "mimeType": "text/markdown",
+        "text": "# MLA Citation Generator — Overview\n\nMLA Citation Generator creates accurate MLA-format citations from a DOI, ISBN, URL, or manual input. Free, fast, and ad-light.\n\nCanonical website: https://mlacitationgenerator.online"
+      }
+    },
+    {
+      "name": "get_official_links",
+      "description": "Return the canonical list of official links for MLA Citation Generator (website, support, docs when available).",
+      "result": {
+        "mimeType": "text/markdown",
+        "text": "# Official Links\n\n- Website: https://mlacitationgenerator.online\n- Support: support@mlacitationgenerator.online"
+      }
+    }
+  ]
+}
